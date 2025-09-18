@@ -1,0 +1,163 @@
+#caso1
+
+dias = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta"]
+presencas = []
+
+for dia in dias:
+    nomes = input(f"Presentes na {dia} (separe por vírgula): ").split(",")
+    lista = []
+    for nome in nomes:
+        lista.append(nome.strip())
+    presencas.append(lista)
+
+todos = []
+for dia in presencas:
+    for nome in dia:
+        if nome not in todos:
+            todos.append(nome)
+
+for nome in todos:
+    cont = 0
+    for dia in presencas:
+        if nome in dia:
+            cont += 1
+    print(nome, "teve", cont, "presenças")
+    if cont == 5:
+        print("→ Esteve presente todos os dias")
+    elif cont < 5:
+        print("→ Faltou em pelo menos um dia")
+
+#caso2
+
+import math
+
+distancias = []
+
+for i in range(6):
+    d = float(input("Digite a distância da viagem: "))
+    distancias.append(d)
+
+total = sum(distancias)
+print("Distância total:", total)
+
+print("Maior distância:", max(distancias))
+print("Menor distância:", min(distancias))
+
+media = total / 6
+media_arredondada = math.ceil(media)
+print("Média (arredondada para cima):", media_arredondada)
+
+#caso3
+
+produtos = [
+    ["Arroz", 10, 5.0],
+    ["Feijão", 3, 7.5],
+    ["Óleo", 8, 6.0],
+    ["Sal", 2, 2.0],
+    ["Açúcar", 6, 4.5]
+]
+
+total = 0
+for p in produtos:
+    total += p[1] * p[2]
+print("Valor total em estoque:", total)
+
+maior = 0
+nome_maior = ""
+for p in produtos:
+    valor = p[1] * p[2]
+    if valor > maior:
+        maior = valor
+        nome_maior = p[0]
+print("Produto com maior valor total:", nome_maior)
+
+print("Produtos com menos de 5 unidades:")
+for p in produtos:
+    if p[1] < 5:
+        print(p[0])
+
+busca = input("Nome do produto para buscar: ")
+encontrado = False
+for p in produtos:
+    if p[0].strip().lower() == busca.strip().lower():
+        print("Quantidade:", p[1])
+        print("Preço:", p[2])
+        encontrado = True
+if not encontrado:
+    print("Produto não encontrado.")
+
+#caso4
+
+vendas = []
+
+for i in range(30):
+    vendas.append(int(input("Vendas do dia: ")))
+
+total = sum(vendas)
+media = total / 30
+maior = max(vendas)
+menor = min(vendas)
+
+print("Total:", total)
+print("Maior venda:", maior, "no dia", vendas.index(maior)+1)
+print("Menor venda:", menor, "no dia", vendas.index(menor)+1)
+print("Média:", media)
+print("Dias com vendas acima da média:")
+
+for i in range(30):
+    if vendas[i] > media:
+        print("Dia", i+1, "com", vendas[i])
+
+#caso5
+
+palestra = ["Marcella", "Izabel", "Marcelo"]
+workshop = ["Izabel", "Roger", "Marcella"]
+mesa = ["Marcelo", "Roger", "Ana Clara"]
+
+todos = set(palestra) & set(workshop) & set(mesa)
+print("Participaram de todas:", todos)
+
+so_palestra = set(palestra) - set(workshop) - set(mesa)
+so_workshop = set(workshop) - set(palestra) - set(mesa)
+so_mesa = set(mesa) - set(palestra) - set(workshop)
+apenas_uma = so_palestra | so_workshop | so_mesa
+print("Participaram de apenas uma:", apenas_uma)
+
+todos_nomes = set(palestra + workshop + mesa)
+print("Todos os participantes únicos:", todos_nomes)
+
+print("Total de participantes distintos:", len(todos_nomes))
+
+#caso6
+
+livros = [
+    ["A Revolução dos Bichos", "João", 9],
+    ["Orgulho e Preconceito", "Lívia", 15],
+    ["Capitães da Areia", "Rafael", 7]
+]
+
+# 1. Livros com mais de 7 dias
+print("Livros com mais de 7 dias:")
+for l in livros:
+    if l[2] > 7:
+        print(l[0])
+
+# 2. Livro com mais dias
+mais_tempo = livros[0]
+for l in livros:
+    if l[2] > mais_tempo[2]:
+        mais_tempo = l
+print("Livro emprestado há mais tempo:", mais_tempo[0])
+
+# 3. Usuários
+print("Usuários:")
+for l in livros:
+    print(l[1])
+
+# 4. Média de dias
+soma = 0
+for l in livros:
+    soma += l[2]
+print("Média de dias:", soma / len(livros))
+
+
